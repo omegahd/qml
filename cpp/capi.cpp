@@ -7,6 +7,7 @@
 #include <QtCore/QDebug>
 #include <QtQuick/QQuickImageProvider>
 #include <QtGui/QIcon>
+#include <QtGui/QSurfaceFormat>
 
 #include <string.h>
 
@@ -52,6 +53,16 @@ void newGuiApplication()
     // Force the OpenGL backend so that native GL painting (the gl/ packages
     // and Paint methods on Go types) keeps a current GL context to work with.
     QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
+
+    // A desktop OpenGL build of Qt asks for desktop OpenGL even where the GPU is
+    // really an OpenGL ES one, and the context it gets may then reject ES 3
+    // shaders. QML_OPENGL_ES=1 asks for OpenGL ES 3 instead.
+    if (qEnvironmentVariableIntValue("QML_OPENGL_ES") == 1) {
+        QSurfaceFormat format = QSurfaceFormat::defaultFormat();
+        format.setRenderableType(QSurfaceFormat::OpenGLES);
+        format.setVersion(3, 0);
+        QSurfaceFormat::setDefaultFormat(format);
+    }
 
     static char empty[1] = {0};
     static char *argv[] = {empty, 0};
