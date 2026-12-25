@@ -175,8 +175,14 @@ installed under `C:\Qt6` (Git Bash syntax):
     go build .
 
 Adjust the version segment (`6.11.1`) to the Qt version you have installed.
-The same recipe works on Linux; prefer a reasonably recent Qt 6 there, since
-the pre-generated moc files in `cpp/` were produced by a current Qt 6 moc.
+The same recipe works on Linux.
+
+The moc files in `cpp/` were generated with Qt 6.11 and do not compile against
+older versions such as Qt 6.8 in Debian 13. There, regenerate them with the
+installed Qt before building:
+
+    . ./build-env.sh
+    sh cpp/update-moc.sh
 
 
 Documentation

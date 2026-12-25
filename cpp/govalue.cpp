@@ -218,7 +218,9 @@ QMetaObject *metaObjectFor(GoTypeInfo *typeInfo)
         mob.setSuperClass(&QObject::staticMetaObject);
     }
     mob.setClassName(typeInfo->typeName);
-    mob.setFlags(QtMocConstants::DynamicMetaObject);
+    // Unqualified on purpose: newer Qt 6 has this in namespace QtMocConstants, which
+    // qmetaobject_p.h pulls in; Qt 6.8 has it at global scope.
+    mob.setFlags(DynamicMetaObject);
 
     GoMemberInfo *memberInfo;
     
